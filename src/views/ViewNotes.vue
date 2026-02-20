@@ -1,3 +1,58 @@
+<script setup>
+import { ref } from 'vue';
+import Note from '@/components/Note.vue';
+
+const notes = ref([
+  {
+    id: 'id1',
+    content:
+      'Define milestones for the next quarter, including feature releases, refactoring tasks, and performance improvements.',
+  },
+  {
+    id: 'id2',
+    content:
+      'Review usage of ref, reactive, computed, and watch. Refactor components to improve reusability and state clarity.',
+  },
+  {
+    id: 'id3',
+    content:
+      'Update spacing system, standardize button variants, and ensure consistent typography across all pages.',
+  },
+  {
+    id: 'id4',
+    content:
+      'Connect frontend to backend endpoints. Handle loading states, error boundaries, and response normalization.',
+  },
+  {
+    id: 'id5',
+    content:
+      'Add unit tests for composables and components. Cover critical user flows and edge cases. Implement end-to-end tests.',
+  },
+]);
+
+const newNote = ref('');
+
+//Add new note
+const addNewNote = () => {
+  let currentTime = new Date().getTime();
+  let id = currentTime.toString();
+
+  const note = {
+    id: id,
+    content: newNote.value,
+  };
+
+  //add new note start
+  notes.value.unshift(note);
+  //reset
+  newNote.value = '';
+};
+
+//Delete note
+const deleteNote = (idToDelete) => {
+  notes.value = notes.value.filter((note) => note.id !== idToDelete);
+};
+</script>
 <template>
   <div class="notes">
     <h1>Notes</h1>
@@ -6,6 +61,7 @@
         <label class="label">Note</label>
         <div class="control">
           <textarea
+            v-model="newNote"
             class="textarea"
             placeholder="Write your note here..."></textarea>
         </div>
@@ -20,33 +76,16 @@
       </div>
       <div class="field form-buttons">
         <div class="control">
-          <button class="button form-button">Add New Note</button>
+          <button
+            @click="addNewNote"
+            :disabled="!newNote"
+            class="button form-button">
+            Add New Note
+          </button>
         </div>
       </div>
     </form>
-
-    <div class="card-container">
-      <div class="card" v-for="i in 3">
-        <header class="card-header">
-          <p class="card-header-title">Component</p>
-        </header>
-        <div class="card-content">
-          <div class="content">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-            nec iaculis mauris.
-            <a href="#">#html</a> <a href="#">#css</a>
-            <a href="#">#responsive</a>
-            <br />
-            <time datetime="2016-1-1">11:09 PM - 1 Jan 2016</time>
-          </div>
-        </div>
-        <footer class="card-footer">
-          <a href="#" class="card-footer-item save">Save</a>
-          <a href="#" class="card-footer-item edit">Edit</a>
-          <a href="#" class="card-footer-item delete">Delete</a>
-        </footer>
-      </div>
-    </div>
+    <Note :notes="notes" @deleteNote="deleteNote" />
   </div>
 </template>
 <style scoped>
@@ -108,81 +147,9 @@ input[type='radio'] {
   background-color: #222;
 }
 
-.card-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 10px;
-  place-items: center;
-}
-
-.card {
-  cursor: pointer;
-  background-color: rgb(59 73 66 /50%);
-  border-radius: 20px;
-  padding: 20px;
-  transition: box-shadow 0.2s ease-in-out;
-  margin-block-end: 20px;
-  max-width: 450px;
-}
-
-.card:hover,
-.card:focus {
-  box-shadow: 0 0 6px rgb(46 139 87 / 50%);
-}
-
-.card-header {
-  font-size: 1.25rem;
-  border-bottom: 1px solid rgb(255 255 255 / 50%);
-}
-
-.card-header-title {
-  margin: 0;
-  margin-block-end: 10px;
-}
-
-.content a {
-  color: seagreen;
-  margin-right: 5px;
-}
-
-.card-content {
-  margin-block-start: 10px;
-  padding-block: 40px;
-}
-
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid rgb(255 255 255 / 50%);
-  padding-block-start: 10px;
-}
-
-.card-footer-item {
-  color: rgb(255 255 255 / 70%);
-  text-decoration: none;
-  transition:
-    color 0.3s ease-in-out,
-    text-decoration 0.3s ease-in-out;
-}
-
-.card-footer-item:hover,
-.card-footer-item:focus {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.card-footer-item.save:hover,
-.card-footer-item.save:focus {
-  color: rgb(1, 218, 95);
-}
-
-.card-footer-item.edit:hover,
-.card-footer-item.edit:focus {
-  color: rgb(235, 213, 21);
-}
-
-.card-footer-item.delete:hover,
-.card-footer-item.delete:focus {
-  color: rgb(240, 6, 84);
+.form-button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 </style>

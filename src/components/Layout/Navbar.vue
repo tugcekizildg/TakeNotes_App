@@ -11,7 +11,7 @@
 </template>
 <style>
 .navbar {
-  background-color: #333;
+  background-color: rgb(59 73 66 / 50%);
   padding: 10px;
   border-bottom: 1px solid rgb(46 139 87 / 50%);
 }
