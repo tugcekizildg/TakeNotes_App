@@ -2,7 +2,7 @@
 
 ## ScreenShots
 
-Desktop Screenshot![Desktop Screenshot](/TakeNotesScreenshotDesktop.png)
+Desktop Screenshot![Desktop Screenshot](/TakeNotesDesktopScreenshot.png)
 
 This template should help get you started developing with Vue 3 in Vite.
 
