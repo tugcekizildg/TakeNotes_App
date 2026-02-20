@@ -1,12 +1,14 @@
 <script setup>
+import { useStoreNotes } from '@/stores/storeNotes';
+
 const props = defineProps({
   notes: {
-    type: Object,
+    type: Array,
     required: true,
   },
 });
 
-const emit = defineEmits(['deleteNote']);
+const storeNotes = useStoreNotes();
 </script>
 <template>
   <div class="card-container">
@@ -27,7 +29,7 @@ const emit = defineEmits(['deleteNote']);
       <footer class="card-footer">
         <a href="#" class="card-footer-item edit">Edit</a>
         <a
-          @click.prevent="emit('deleteNote', note.id)"
+          @click.prevent="storeNotes.deleteNote(note.id)"
           href="#"
           class="card-footer-item delete"
           >Delete</a

@@ -1,56 +1,19 @@
 <script setup>
 import { ref } from 'vue';
 import Note from '@/components/Note.vue';
+import { useStoreNotes } from '@/stores/storeNotes';
+import { storeToRefs } from 'pinia';
 
-const notes = ref([
-  {
-    id: 'id1',
-    content:
-      'Define milestones for the next quarter, including feature releases, refactoring tasks, and performance improvements.',
-  },
-  {
-    id: 'id2',
-    content:
-      'Review usage of ref, reactive, computed, and watch. Refactor components to improve reusability and state clarity.',
-  },
-  {
-    id: 'id3',
-    content:
-      'Update spacing system, standardize button variants, and ensure consistent typography across all pages.',
-  },
-  {
-    id: 'id4',
-    content:
-      'Connect frontend to backend endpoints. Handle loading states, error boundaries, and response normalization.',
-  },
-  {
-    id: 'id5',
-    content:
-      'Add unit tests for composables and components. Cover critical user flows and edge cases. Implement end-to-end tests.',
-  },
-]);
+//Access store
+const storeNotes = useStoreNotes();
+const { notes } = storeToRefs(storeNotes);
 
 const newNote = ref('');
 
 //Add new note
 const addNewNote = () => {
-  let currentTime = new Date().getTime();
-  let id = currentTime.toString();
-
-  const note = {
-    id: id,
-    content: newNote.value,
-  };
-
-  //add new note start
-  notes.value.unshift(note);
-  //reset
+  storeNotes.addNote(newNote.value);
   newNote.value = '';
-};
-
-//Delete note
-const deleteNote = (idToDelete) => {
-  notes.value = notes.value.filter((note) => note.id !== idToDelete);
 };
 </script>
 <template>
@@ -85,7 +48,7 @@ const deleteNote = (idToDelete) => {
         </div>
       </div>
     </form>
-    <Note :notes="notes" @deleteNote="deleteNote" />
+    <Note :notes="notes" />
   </div>
 </template>
 <style scoped>
